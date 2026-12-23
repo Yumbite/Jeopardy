@@ -1,0 +1,1636 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Jeopardy – Ultimate Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --gold: #f2ce7b;
+    --gold-light: #fff0c2;
+    --red: #c52c3c;
+    --green: #1e8a4b;
+    --bright-green: #54f59a;
+    --dark: #101b17;
+    --panel: #192a22;
+    --white: #fffaf0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% -15%, #3b684c 0%, transparent 45%),
+        radial-gradient(circle at 5% 80%, #6d1824 0%, transparent 25%),
+        linear-gradient(145deg, #09130f, #17251e 50%, #0a130f);
+    overflow-x: hidden;
+}
+
+button, input, select { font-family: inherit; }
+button { cursor: pointer; transition: .2s ease; }
+button:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.12); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+
+#snowLayer, #confettiLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 30;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    color: white;
+    opacity: .6;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) translateX(50px) rotate(360deg); }
+}
+
+.light-string {
+    height: 35px;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    margin-bottom: 15px;
+    border-top: 3px solid #292929;
+}
+
+.bulb {
+    width: 12px;
+    height: 17px;
+    border-radius: 50%;
+    margin-top: -2px;
+    animation: bulbGlow 1.3s infinite alternate;
+}
+
+.bulb:nth-child(4n+1) { background: #ff4545; box-shadow: 0 0 16px #ff4545; }
+.bulb:nth-child(4n+2) { background: #ffe17a; box-shadow: 0 0 16px #ffe17a; }
+.bulb:nth-child(4n+3) { background: #42ef88; box-shadow: 0 0 16px #42ef88; }
+.bulb:nth-child(4n+4) { background: #e7f4ff; box-shadow: 0 0 16px #e7f4ff; }
+
+@keyframes bulbGlow {
+    from { opacity: .45; }
+    to { opacity: 1; }
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    padding: 10px 22px 55px;
+    position: relative;
+    z-index: 2;
+}
+
+header { text-align: center; margin-bottom: 28px; }
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 7px;
+    font-weight: 800;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 8px 0;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #fff4cc, #e5b951, #fff0bd, #d9a744);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 5px 15px #d8a83c44);
+}
+
+.subtitle {
+    color: #e1d1ae;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.header-decoration {
+    color: var(--gold);
+    margin: 13px 0;
+    font-size: 19px;
+    letter-spacing: 12px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #1e3328ee, #101e17f2);
+    border: 1px solid #c49c4e88;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 15px 40px #0005, inset 0 1px #ffffff0c;
+    backdrop-filter: blur(12px);
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    text-align: center;
+    letter-spacing: 2px;
+    margin: 0 0 22px;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: #b9c7bb;
+    font-size: 12px;
+    margin-top: -12px;
+    margin-bottom: 22px;
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+label {
+    color: #e8d9b8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #927b4b;
+    border-radius: 9px;
+    color: white;
+    background: #0c1912;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #e9bd5630;
+}
+
+.team-setup {
+    padding: 16px;
+    border-radius: 13px;
+    background: #0d1b14;
+    border: 1px solid #826e43;
+}
+
+.team-setup h3 { color: var(--gold); margin-top: 0; }
+
+.primary-btn {
+    background: linear-gradient(135deg, #d33b45, #851c29);
+    border: 1px solid #f0d18b;
+    color: white;
+    padding: 14px 26px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 5px 18px #0004;
+}
+
+.gold-btn {
+    background: linear-gradient(135deg, #f1d38a, #b88631);
+    color: #2a1b08;
+    border: 1px solid #fff0bf;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-weight: 900;
+}
+
+.secondary-btn {
+    color: #f7e7bf;
+    background: #263b2e;
+    border: 1px solid #a98a50;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+#game { display: none; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.topbar-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+
+.progress-area {
+    margin: 0 0 22px;
+    background: #0c1811;
+    border: 1px solid #806b40;
+    padding: 13px 16px;
+    border-radius: 12px;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    color: #e8d6ad;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #26352b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #b68a37, #ffe49b);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 13px;
+}
+
+.team-card {
+    position: relative;
+    min-height: 115px;
+    text-align: center;
+    padding: 16px 10px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #293e31, #17271e);
+    border: 2px solid #806c45;
+    transition: .25s;
+}
+
+.team-card h3 {
+    color: #f3d99e;
+    margin: 0 0 7px;
+    font-size: 15px;
+}
+
+.team-card .score {
+    font-size: 29px;
+    font-weight: 900;
+    color: white;
+}
+
+.team-card .members {
+    color: #c1c7b8;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.team-card.active {
+    border: 3px solid var(--bright-green);
+    background: linear-gradient(145deg, #206d3e, #104326);
+    box-shadow: 0 0 12px #4cff91, 0 0 30px #4cff9177, inset 0 0 18px #4cff9122;
+    transform: scale(1.045);
+    animation: teamPulse 1.5s infinite alternate;
+}
+
+.team-card.active h3, .team-card.active .score { color: #c4ffda; }
+
+.team-card.active::before {
+    content: "● LAGETS TUR";
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 900;
+    color: #b9ffd1;
+    margin-bottom: 8px;
+}
+
+@keyframes teamPulse {
+    from { box-shadow: 0 0 9px #4cff91, 0 0 17px #4cff9166; }
+    to { box-shadow: 0 0 17px #4cff91, 0 0 35px #4cff91aa; }
+}
+
+.turn-banner {
+    text-align: center;
+    background: linear-gradient(90deg, #123b27, #1d5836, #123b27);
+    border: 1px solid #4df28d;
+    border-radius: 12px;
+    color: #c6ffda;
+    padding: 13px;
+    margin: 18px 0 0;
+    font-weight: 800;
+    letter-spacing: 1px;
+    box-shadow: 0 0 18px #39ef8030;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(140px, 1fr));
+    gap: 11px;
+}
+
+.board-column { display: flex; flex-direction: column; gap: 10px; }
+
+.category {
+    min-height: 88px;
+    border-radius: 12px;
+    border: 1px solid #f0ce7a;
+    background: linear-gradient(145deg, #bd303d, #681620);
+    color: #fff0c4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: inset 0 1px #ffffff25, 0 5px 12px #0003;
+}
+
+.question {
+    min-height: 74px;
+    border-radius: 11px;
+    border: 1px solid #b99855;
+    background: linear-gradient(145deg, #237849, #10442a);
+    color: #ffe09a;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 900;
+    box-shadow: inset 0 1px #ffffff20, 0 4px 12px #0003;
+}
+
+.question:hover:not(:disabled) {
+    border-color: #fff0b5;
+    box-shadow: 0 0 17px #e8c15a66;
+    transform: scale(1.035);
+}
+
+.question:disabled {
+    background: linear-gradient(145deg, #28352e, #1b2520);
+    color: #829087;
+    border-color: #48534b;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.question:disabled::after { content: " ✓"; }
+
+/* SPØRSMÅLSVINDU */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #030906eF;
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-content {
+    width: min(720px, 100%);
+    max-height: 94vh;
+    overflow-y: auto;
+    text-align: center;
+    padding: 30px;
+    border-radius: 22px;
+    border: 2px solid var(--gold);
+    background:
+        radial-gradient(circle at top, #31563b, transparent 60%),
+        linear-gradient(145deg, #1c3025, #0c1811);
+    box-shadow: 0 0 70px #000b, 0 0 25px #e2b94b33;
+    animation: modalEnter .25s ease;
+}
+
+@keyframes modalEnter {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-category {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.modal-points {
+    font-family: 'Cinzel', serif;
+    font-size: 43px;
+    color: #ffe29b;
+    margin: 10px;
+    text-shadow: 0 0 20px #eac45b55;
+}
+
+.current-turn {
+    border: 1px solid #4df28d;
+    background: #17472d;
+    color: #c4ffda;
+    border-radius: 10px;
+    padding: 11px;
+    font-weight: 800;
+    margin: 12px 0 20px;
+}
+
+.modal-question {
+    font-size: clamp(18px, 3vw, 25px);
+    font-weight: 700;
+    line-height: 1.6;
+    color: #fff9e9;
+    white-space: pre-line;
+    margin: 20px 0;
+}
+
+.timer {
+    font-size: 58px;
+    font-weight: 900;
+    color: #f8d982;
+    text-shadow: 0 0 20px #f8d98244;
+    margin: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.timer.warning {
+    color: #ff4b54;
+    animation: timerPulse .5s infinite alternate;
+}
+
+@keyframes timerPulse {
+    to { transform: scale(1.12); text-shadow: 0 0 25px #ff3434; }
+}
+
+.buzzer {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 6px solid #f3d28b;
+    color: white;
+    font-size: 19px;
+    font-weight: 900;
+    background: radial-gradient(circle at 35% 25%, #ff6969, #d10e25 55%, #790a16);
+    box-shadow: 0 8px 0 #580a12, 0 12px 30px #0008, 0 0 25px #ff2e3e55;
+}
+
+.buzzer:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 #580a12; }
+
+.answer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.correct, .wrong {
+    color: white;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.correct { background: linear-gradient(135deg, #28a95e, #12632f); border: 1px solid #80ffad; }
+.wrong { background: linear-gradient(135deg, #d9434d, #81131f); border: 1px solid #ff9da3; }
+
+.status-message {
+    min-height: 24px;
+    color: #e8d6ad;
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+.answer-reveal {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid var(--gold);
+    border-radius: 13px;
+    background: #0d1c13;
+    animation: modalEnter .3s ease;
+}
+
+.answer-reveal strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.answer-text {
+    color: #fff0bd;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* RESULTAT */
+.result-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: #000c;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.result-overlay.show { display: flex; }
+
+.result-sign {
+    width: min(680px, 95vw);
+    padding: 45px 20px;
+    text-align: center;
+    border: 5px solid white;
+    border-radius: 25px;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(52px, 11vw, 105px);
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: white;
+    text-shadow: 0 5px 18px #0008;
+    animation: signPop .35s ease;
+}
+
+.result-sign.good {
+    background: linear-gradient(135deg, #2bcf70, #07572a);
+    box-shadow: 0 0 55px #3cff8c99;
+}
+
+.result-sign.bad {
+    background: linear-gradient(135deg, #ed3545, #720d19);
+    box-shadow: 0 0 55px #ff354599;
+}
+
+.result-sign small {
+    display: block;
+    font: 700 15px 'Poppins', sans-serif;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+@keyframes signPop {
+    from { transform: scale(.6) rotate(-3deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* KONFETTI */
+.confetti {
+    position: absolute;
+    width: 9px;
+    height: 15px;
+    top: -20px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(900deg); opacity: 0; }
+}
+
+/* FINALE */
+#finalScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background:
+        radial-gradient(circle at 50% 35%, #315d3a, transparent 55%),
+        #08130d;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.final-content {
+    width: min(750px, 100%);
+    padding: 35px 20px;
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    background: #14251cdd;
+    box-shadow: 0 0 70px #e4bb4c33;
+}
+
+.trophy {
+    font-size: 85px;
+    animation: trophyFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes trophyFloat {
+    to { transform: translateY(-12px) rotate(4deg); }
+}
+
+.final-title {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: clamp(30px, 6vw, 55px);
+    margin: 10px 0;
+}
+
+.winner-name {
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 900;
+    color: #fff0bd;
+    margin: 15px 0;
+}
+
+.final-score {
+    color: #d9c9a5;
+    font-size: 18px;
+}
+
+.final-ranking {
+    margin: 22px auto;
+    max-width: 450px;
+    text-align: left;
+}
+
+.rank-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 15px;
+    border-bottom: 1px solid #806b40;
+    color: #f7e9c6;
+}
+
+.host-tools {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+footer {
+    text-align: center;
+    color: #a7b5a8;
+    font-size: 11px;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+/* FULLSKJERM – hele dokumentet, inkludert oppsett, spillebrett og vinduer */
+html:fullscreen {
+    background: #09130f;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+html:fullscreen body {
+    min-height: 100%;
+    width: 100%;
+}
+
+html:fullscreen .container {
+    max-width: 1600px;
+    min-height: 100vh;
+    padding-top: 18px;
+}
+
+html:fullscreen .panel {
+    box-shadow: 0 18px 55px #0007, inset 0 1px #ffffff0c;
+}
+
+html:fullscreen .board {
+    gap: 14px;
+}
+
+html:fullscreen .question {
+    min-height: 82px;
+    font-size: 28px;
+}
+
+html:fullscreen .category {
+    min-height: 96px;
+    font-size: 15px;
+}
+
+/* Safari og eldre nettlesere */
+html:-webkit-full-screen {
+    background: #09130f;
+    width: 100%;
+    height: 100%;
+}
+
+html:-webkit-full-screen body {
+    min-height: 100%;
+}
+
+/* Visuell bekreftelse på at fullskjerm er aktiv */
+.fullscreen-btn.is-fullscreen {
+    color: #c6ffda;
+    border-color: #54f59a;
+    box-shadow: 0 0 12px #54f59a55;
+}
+
+@media(max-width: 850px) {
+    .board {
+        grid-template-columns: repeat(5, 145px);
+        overflow-x: auto;
+        padding: 4px 4px 15px;
+    }
+}
+
+@media(max-width: 550px) {
+    .container { padding: 8px 12px 35px; }
+    .panel { padding: 17px; }
+    .modal-content { padding: 19px; }
+    .topbar { justify-content: center; }
+    .topbar-actions { justify-content: center; }
+    .buzzer { width: 105px; height: 105px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snowLayer"></div>
+<div id="confettiLayer"></div>
+
+<div class="light-string" id="lights"></div>
+
+<div class="container">
+
+<header>
+    <div class="eyebrow">✦ THE HOLIDAY EDITION ✦</div>
+    <h1>CHRISTMAS JEOPARDY</h1>
+    <div class="subtitle">THE ULTIMATE FAMILY CHRISTMAS CHALLENGE</div>
+    <div class="header-decoration">✦ ❄ 🎄 ❄ ✦</div>
+</header>
+
+<section id="setup" class="panel">
+    <h2>🎄 KLARGJØR SPILLET 🎄</h2>
+    <p class="section-subtitle">Gjør lagene klare for årets store juleduell!</p>
+
+    <div class="setup-grid">
+        <div>
+            <label for="teamCount">Antall lag</label>
+            <select id="teamCount" onchange="createTeamInputs()">
+                <option value="2">2 lag</option>
+                <option value="3">3 lag</option>
+                <option value="4" selected>4 lag</option>
+                <option value="5">5 lag</option>
+                <option value="6">6 lag</option>
+                <option value="7">7 lag</option>
+                <option value="8">8 lag</option>
+            </select>
+        </div>
+        <div>
+            <label for="memberCount">Antall medlemmer per lag</label>
+            <select id="memberCount" onchange="createTeamInputs()">
+                <option value="1">1 medlem</option>
+                <option value="2" selected>2 medlemmer</option>
+                <option value="3">3 medlemmer</option>
+                <option value="4">4 medlemmer</option>
+                <option value="5">5 medlemmer</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="teamInputs" class="setup-grid"></div>
+
+    <div style="text-align:center;margin-top:25px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="primary-btn" onclick="startGame()">START JULESPILLET 🎅</button>
+        <button class="secondary-btn fullscreen-btn" onclick="toggleFullscreen()">⛶ FULLSKJERM</button>
+    </div>
+</section>
+
+<section id="game">
+
+    <div class="topbar">
+        <div style="color:var(--gold);font-weight:800;letter-spacing:2px">🏆 JULEMESTERSKAPET</div>
+        <div class="topbar-actions">
+            <button class="secondary-btn" onclick="toggleSound()" id="soundBtn">🔊 LYD PÅ</button>
+            <button class="secondary-btn fullscreen-btn" onclick="toggleFullscreen()">⛶ FULLSKJERM</button>
+            <button class="secondary-btn" onclick="showRules()">📜 REGLER</button>
+            <button class="secondary-btn" onclick="restartGame()">↻ START PÅ NYTT</button>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:22px">
+        <h2>🏆 POENGTAVLE 🏆</h2>
+        <div class="progress-area">
+            <div class="progress-label">
+                <span>🎁 SPILLETS FREMDRIFT</span>
+                <span id="progressText">0 / 25 spørsmål</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div id="scoreboard" class="scoreboard"></div>
+        <div id="turnBanner" class="turn-banner"></div>
+    </div>
+
+    <div class="panel">
+        <h2>🎁 VELG ET SPØRSMÅL 🎁</h2>
+        <p class="section-subtitle">Velg en kategori og en poengverdi. Høyere poeng betyr vanskeligere spørsmål!</p>
+        <div id="board" class="board"></div>
+    </div>
+
+    <div class="host-tools">
+        <button class="secondary-btn" onclick="showRules()">📜 Spilleregler</button>
+        <button class="secondary-btn" onclick="toggleSound()">🔊 Lydinnstillinger</button>
+    </div>
+</section>
+
+<footer>MADE FOR FAMILY • MADE FOR CHRISTMAS • 🎄</footer>
+</div>
+
+<!-- SPØRSMÅLSVINDU -->
+<div class="modal" id="questionModal">
+    <div class="modal-content">
+
+        <div class="modal-category" id="modalCategory"></div>
+        <div class="modal-points" id="modalPoints"></div>
+        <div class="current-turn" id="modalTeam"></div>
+
+        <div class="modal-question" id="modalQuestion"></div>
+
+        <div class="timer" id="timer">60</div>
+
+        <button class="buzzer" id="buzzer" onclick="startTimer()">BUZZER</button>
+
+        <p style="color:#c8b995;font-size:12px">
+            Trykk på den røde knappen når laget er klart til å svare.
+        </p>
+
+        <div class="answer-controls">
+            <button class="correct" id="correctBtn" onclick="markCorrect()">✓ RIKTIG SVAR</button>
+            <button class="wrong" id="wrongBtn" onclick="markWrong()">✕ FEIL SVAR</button>
+        </div>
+
+        <div id="statusMessage" class="status-message"></div>
+
+        <div class="answer-reveal" id="answerReveal">
+            <strong>FASIT / பதில்</strong>
+            <div class="answer-text" id="answerText"></div>
+            <button class="gold-btn" style="margin-top:12px" onclick="finishQuestion()">
+                FORTSETT ➜
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- RESULTATSKILT -->
+<div class="result-overlay" id="resultOverlay">
+    <div class="result-sign" id="resultSign">
+        RIKTIG!
+        <small id="resultSubtext"></small>
+    </div>
+</div>
+
+<!-- FINALE -->
+<div id="finalScreen">
+    <div class="final-content">
+        <div class="trophy">🏆</div>
+        <div class="final-title">JULEMESTEREN!</div>
+        <div style="color:#e6d6b3">ÅRETS STORE VINNER ER</div>
+        <div class="winner-name" id="winnerName"></div>
+        <div class="final-score" id="winnerScore"></div>
+        <div class="final-ranking" id="finalRanking"></div>
+        <button class="gold-btn" onclick="closeFinal()">TILBAKE TIL SPILLET</button>
+        <button class="secondary-btn" onclick="restartGame()" style="margin-left:8px">SPILL PÅ NYTT</button>
+    </div>
+</div>
+
+<script>
+
+/* =====================================
+   JULELYS OG SNØ
+===================================== */
+
+const lights = document.getElementById("lights");
+
+for (let i = 0; i < 35; i++) {
+    const bulb = document.createElement("div");
+    bulb.className = "bulb";
+    lights.appendChild(bulb);
+}
+
+const snowLayer = document.getElementById("snowLayer");
+
+for (let i = 0; i < 45; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.textContent = ["❄", "✦", "·"][i % 3];
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (8 + Math.random() * 13) + "px";
+    snow.style.animationDuration = (10 + Math.random() * 18) + "s";
+    snow.style.animationDelay = (-Math.random() * 20) + "s";
+    snowLayer.appendChild(snow);
+}
+
+/* =====================================
+   SPØRSMÅL OG FASIT
+===================================== */
+
+const categories = [
+    {
+        name: "🎄 JUL",
+        questions: [
+            {points:10, question:"Hvilken farge har nissens drakt vanligvis? / சாண்டா கிளாஸ் வழக்கமாக என்ன நிற உடை போடுவார்?", answer:"Rød / சிவப்பு"},
+            {points:50, question:"Hva heter reinsdyret med den røde nesen? / சிவப்பு மூக்குள்ள அந்த மானின் பெயர் என்ன?", answer:"Rudolf / ருடால்ஃப்"},
+            {points:100, question:"Hvilken julefilm handler om en grønn figur som prøver å stjele julen? / கிறிஸ்துமஸைத் திருட முயற்சி செய்யும் பச்சை நிறக் கதாபாத்திரம் வரும் படம் எது?", answer:"Grinchen (The Grinch) / தி கிரிஞ்ச்"},
+            {points:150, question:"Hvilket år ble filmen Home Alone utgitt? / Home Alone படம் எந்த வருஷம் வெளியானது?", answer:"1990 / 1990 ஆம் ஆண்டு"},
+            {points:200, question:"Hvilken norsk by er kjent for pepperkakebyen sin? / கிங்கர்பிரெட் நகரத்துக்குப் பிரபலமான நோர்வே நகரம் எது?", answer:"Bergen / பெர்கன்"}
+        ]
+    },
+    {
+        name: "🎬 TAMIL CINEMA",
+        questions: [
+            {points:10, question:"Hva heter skuespilleren som er kjent som Superstar? / சூப்பர் ஸ்டார் என்று அழைக்கப்படும் நடிகர் யார்?", answer:"Rajinikanth / ரஜினிகாந்த்"},
+            {points:50, question:"Hva heter skuespilleren som spiller hovedrollen i Vaaranam Aayiram? / Vaaranam Aayiram படத்தில் ஹீரோவாக நடித்தவர் யார்?", answer:"Suriya / சூர்யா"},
+            {points:100, question:"Hvem regisserte Ponniyin Selvan? / Ponniyin Selvan படத்தை இயக்கியவர் யார்?", answer:"Mani Ratnam / மணிரத்னம்"},
+            {points:150, question:"Hva heter den første filmen Mani Ratnam regisserte? / மணிரத்னம் முதன்முதலில் இயக்கிய படம் எது?", answer:"Pallavi Anu Pallavi (1983) / பல்லவி அனு பல்லவி (1983)"},
+            {points:200, question:"Hva var den første filmen der Rajinikanth og Kamal Haasan spilte sammen? / ரஜினியும் கமலும் முதன்முதலாக சேர்ந்து நடித்த படம் எது?", answer:"Apoorva Raagangal / அபூர்வ ராகங்கள்"}
+        ]
+    },
+    {
+        name: "📚 SKOLE OG KUNNSKAP",
+        questions: [
+            {points:10, question:"Hva er 7 × 8? / 7 × 8 எவ்வளவு?", answer:"56 / 56"},
+            {points:50, question:"Hvor mange grader er det i en rett vinkel? / ஒரு செங்கோணத்தின் அளவு எத்தனை பாகை?", answer:"90 grader / 90 பாகை"},
+            {points:100, question:"Hvem skrev skuespillet Romeo og Julie? / Romeo and Juliet நாடகத்தை எழுதியவர் யார்?", answer:"William Shakespeare / வில்லியம் ஷேக்ஸ்பியர்"},
+            {points:150, question:"Hvor mange kromosomer har et vanlig menneske i kroppscellene? / மனித உடல் செல்களில் பொதுவாக எத்தனை குரோமோசோம்கள் இருக்கும்?", answer:"46 kromosomer / 46 குரோமோசோம்கள்"},
+            {points:200, question:"Hva er det kjemiske symbolet for gull? / தங்கத்துக்கான வேதியியல் குறியீடு என்ன?", answer:"Au / Au"}
+        ]
+    },
+    {
+        name: "🌍 LAND OG SPRÅK",
+        questions: [
+            {points:10, question:"Hvilket land er kjent for pizza og pasta? / பீட்சாவுக்கும் பாஸ்தாவுக்கும் பெயர் போன நாடு எது?", answer:"Italia / இத்தாலி"},
+            {points:50, question:"Hvilket land har flest innbyggere i verden? / உலகத்திலேயே அதிக மக்கள் தொகை உள்ள நாடு எது?", answer:"India / இந்தியா"},
+            {points:100, question:"Hva betyr «rød» på fransk? / பிரெஞ்சு மொழியில் “சிவப்பு” என்பதை எப்படிச் சொல்வார்கள்?", answer:"Rouge / ரூஜ்"},
+            {points:150, question:"Hvilket land er kjent som «Land of the Rising Sun»? / “உதய சூரியன் நாடு” என்று அழைக்கப்படும் நாடு எது?", answer:"Japan / ஜப்பான்"},
+            {points:200, question:"Hva er de fire største dravidiske språkene? / முக்கியமான நான்கு திராவிட மொழிகள் எவை?", answer:"Tamil, Telugu, Kannada og Malayalam / தமிழ், தெலுங்கு, கன்னடம், மலையாளம்"}
+        ]
+    },
+    {
+        name: "⚽ SPORT",
+        questions: [
+            {points:10, question:"Hvilken sport forbindes med Cristiano Ronaldo? / கிறிஸ்டியானோ ரொனால்டோ எந்த விளையாட்டுக்குப் பிரபலமானவர்?", answer:"Fotball / கால்பந்து"},
+            {points:50, question:"Hvor mange ringer er det i OL-logoen? / ஒலிம்பிக் சின்னத்தில் எத்தனை வளையங்கள் இருக்கு?", answer:"5 ringer / 5 வளையங்கள்"},
+            {points:100, question:"Hvilken sport er Serena Williams kjent for? / செரீனா வில்லியம்ஸ் எந்த விளையாட்டில் பிரபலமானவர்?", answer:"Tennis / டென்னிஸ்"},
+            {points:150, question:"Hva heter den berømte basketballigaen i USA? / அமெரிக்காவில் பிரபலமான கூடைப்பந்து லீக் எது?", answer:"NBA (National Basketball Association) / NBA (தேசிய கூடைப்பந்து சங்கம்)"},
+            {points:200, question:"Hvilke land vant de tre siste FIFA World Cup-turneringene? / கடைசி மூன்று FIFA உலகக் கோப்பைகளை எந்தெந்த நாடுகள் வென்றன?", answer:"2018: Frankrike • 2022: Argentina • 2026: Spania / 2018: பிரான்ஸ் • 2022: அர்ஜென்டினா • 2026: ஸ்பெயின்"}
+        ]
+    }
+];
+
+/* =====================================
+   SPILLVARIABLER
+===================================== */
+
+let teams = [];
+let currentTeam = 0;
+let currentQuestion = null;
+let timerInterval = null;
+let timeLeft = 60;
+let timerStarted = false;
+let questionResolved = false;
+let soundEnabled = true;
+let resultTimeout = null;
+let answeredCount = 0;
+
+/* =====================================
+   LYDEFFEKTER – LAGES DIREKTE I NETTLESEREN
+===================================== */
+
+let audioContext = null;
+
+function playTone(frequency, duration, type = "sine", volume = 0.12) {
+    if (!soundEnabled) return;
+
+    try {
+        audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+
+        if (audioContext.state === "suspended") audioContext.resume();
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = type;
+        oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+
+        gain.gain.setValueAtTime(volume, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+    } catch (e) {}
+}
+
+function playCorrectSound() {
+    playTone(523, .2);
+    setTimeout(() => playTone(659, .2), 120);
+    setTimeout(() => playTone(784, .35), 240);
+}
+
+function playWrongSound() {
+    playTone(180, .35, "triangle");
+    setTimeout(() => playTone(120, .45, "triangle"), 180);
+}
+
+function playBuzzerSound() {
+    playTone(440, .15, "square", .07);
+    setTimeout(() => playTone(660, .2, "square", .07), 130);
+}
+
+function playTickSound() {
+    playTone(700, .07, "sine", .04);
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("soundBtn").textContent =
+        soundEnabled ? "🔊 LYD PÅ" : "🔇 LYD AV";
+
+    if (soundEnabled) playCorrectSound();
+}
+
+/* =====================================
+   FULLSKJERM
+===================================== */
+
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
+            const root = document.documentElement;
+
+            if (root.requestFullscreen) {
+                await root.requestFullscreen();
+            } else if (root.webkitRequestFullscreen) {
+                root.webkitRequestFullscreen();
+            } else {
+                alert("Fullskjerm støttes ikke av denne nettleseren. Prøv Chrome, Edge eller Firefox.");
+            }
+        } else {
+            if (document.exitFullscreen) {
+                await document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        }
+    } catch (error) {
+        alert("Nettleseren kunne ikke åpne fullskjerm. Trykk på fullskjermknappen én gang til, eller bruk F11.");
+    }
+}
+
+function updateFullscreenButtons() {
+    const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+
+    document.querySelectorAll(".fullscreen-btn").forEach(button => {
+        button.classList.toggle("is-fullscreen", active);
+        button.textContent = active
+            ? "⛶ AVSLUTT FULLSKJERM"
+            : "⛶ FULLSKJERM";
+    });
+}
+
+document.addEventListener("fullscreenchange", updateFullscreenButtons);
+document.addEventListener("webkitfullscreenchange", updateFullscreenButtons);
+
+/* =====================================
+   LAGOPPSETT
+===================================== */
+
+function createTeamInputs() {
+    const count = Number(document.getElementById("teamCount").value);
+    const memberCount = Number(document.getElementById("memberCount").value);
+    const area = document.getElementById("teamInputs");
+
+    area.innerHTML = "";
+
+    for (let i = 0; i < count; i++) {
+        const div = document.createElement("div");
+        div.className = "team-setup";
+
+        div.innerHTML = `
+            <h3>🏆 Lag ${i + 1}</h3>
+            <label>Lagets navn</label>
+            <input id="teamName${i}" value="Lag ${i + 1}">
+            <div style="margin-top:12px">
+                <label>Medlemsnavn (${memberCount} medlemmer)</label>
+                <input id="teamMembers${i}" placeholder="Navn 1, Navn 2">
+            </div>
+        `;
+
+        area.appendChild(div);
+    }
+}
+
+createTeamInputs();
+
+/* =====================================
+   START SPILLET
+===================================== */
+
+function startGame() {
+    const count = Number(document.getElementById("teamCount").value);
+
+    teams = [];
+
+    for (let i = 0; i < count; i++) {
+        teams.push({
+            name: document.getElementById("teamName" + i).value.trim() || "Lag " + (i + 1),
+            members: document.getElementById("teamMembers" + i).value.trim() || "Ikke oppgitt",
+            score: 0
+        });
+    }
+
+    currentTeam = 0;
+    answeredCount = 0;
+
+    categories.forEach(category => {
+        category.questions.forEach(q => q.used = false);
+    });
+
+    document.getElementById("setup").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    document.getElementById("finalScreen").style.display = "none";
+
+    renderBoard();
+    renderScoreboard();
+    updateProgress();
+}
+
+/* =====================================
+   SIKKER TEKST
+===================================== */
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+/* =====================================
+   SPILLEBRETT
+===================================== */
+
+function renderBoard() {
+    const board = document.getElementById("board");
+    board.innerHTML = "";
+
+    categories.forEach((category, categoryIndex) => {
+        const column = document.createElement("div");
+        column.className = "board-column";
+
+        const heading = document.createElement("div");
+        heading.className = "category";
+        heading.textContent = category.name;
+        column.appendChild(heading);
+
+        category.questions.forEach((q, questionIndex) => {
+            const btn = document.createElement("button");
+            btn.className = "question";
+            btn.textContent = q.used ? "✓" : q.points;
+            btn.disabled = q.used;
+            btn.title = q.used ? "Spørsmålet er brukt" : "Velg spørsmål";
+
+            btn.onclick = () => openQuestion(categoryIndex, questionIndex);
+
+            column.appendChild(btn);
+        });
+
+        board.appendChild(column);
+    });
+
+    renderScoreboard();
+    updateProgress();
+}
+
+/* =====================================
+   POENGTAVLE
+===================================== */
+
+function renderScoreboard() {
+    const scoreboard = document.getElementById("scoreboard");
+    scoreboard.innerHTML = "";
+
+    teams.forEach((team, index) => {
+        const card = document.createElement("div");
+
+        card.className = "team-card" + (index === currentTeam ? " active" : "");
+
+        card.innerHTML = `
+            <h3>${escapeHTML(team.name)}</h3>
+            <div class="score">${team.score}</div>
+            <div class="members">${escapeHTML(team.members)}</div>
+        `;
+
+        scoreboard.appendChild(card);
+    });
+
+    document.getElementById("turnBanner").textContent =
+        "🟢 NÅ ER DET " + teams[currentTeam].name.toUpperCase() + " SIN TUR!";
+}
+
+/* =====================================
+   FREMDRIFT
+===================================== */
+
+function updateProgress() {
+    document.getElementById("progressText").textContent =
+        answeredCount + " / 25 spørsmål";
+
+    document.getElementById("progressFill").style.width =
+        (answeredCount / 25 * 100) + "%";
+}
+
+/* =====================================
+   ÅPNE SPØRSMÅL
+===================================== */
+
+function openQuestion(categoryIndex, questionIndex) {
+    const q = categories[categoryIndex].questions[questionIndex];
+
+    if (q.used) return;
+
+    currentQuestion = {
+        ...q,
+        categoryIndex,
+        questionIndex
+    };
+
+    questionResolved = false;
+    resetTimer();
+
+    document.getElementById("modalCategory").textContent = categories[categoryIndex].name;
+    document.getElementById("modalPoints").textContent = q.points + " POENG";
+    document.getElementById("modalQuestion").textContent = q.question;
+    document.getElementById("answerText").textContent = q.answer;
+
+    document.getElementById("answerReveal").style.display = "none";
+    document.getElementById("statusMessage").textContent = "";
+
+    enableAnswerControls();
+
+    document.getElementById("questionModal").style.display = "flex";
+
+    updateQuestionTeam();
+    playBuzzerSound();
+}
+
+/* =====================================
+   LAGINDIKATOR I SPØRSMÅLSVINDU
+===================================== */
+
+function updateQuestionTeam() {
+    document.getElementById("modalTeam").textContent =
+        "🟢 " + teams[currentTeam].name + " HAR TUR!";
+}
+
+/* =====================================
+   TIMER
+===================================== */
+
+function resetTimer() {
+    clearInterval(timerInterval);
+
+    timeLeft = 60;
+    timerStarted = false;
+
+    document.getElementById("timer").textContent = "60";
+    document.getElementById("timer").classList.remove("warning");
+    document.getElementById("buzzer").disabled = false;
+}
+
+function startTimer() {
+    if (timerStarted || !currentQuestion || questionResolved) return;
+
+    timerStarted = true;
+    document.getElementById("buzzer").disabled = true;
+
+    playBuzzerSound();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+
+        document.getElementById("timer").textContent = timeLeft;
+
+        if (timeLeft <= 10) {
+            document.getElementById("timer").classList.add("warning");
+            playTickSound();
+        }
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            playWrongSound();
+
+            document.getElementById("statusMessage").textContent =
+                "⏰ TIDEN ER UTE! Programlederen avgjør svaret.";
+        }
+    }, 1000);
+}
+
+/* =====================================
+   KONFETTI
+===================================== */
+
+function launchConfetti() {
+    const layer = document.getElementById("confettiLayer");
+    const colors = ["#f5d77e", "#e53b49", "#40d77b", "#ffffff", "#e8a94a"];
+
+    for (let i = 0; i < 110; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (2 + Math.random() * 3) + "s";
+        piece.style.animationDelay = Math.random() * .8 + "s";
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        layer.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+    }
+}
+
+/* =====================================
+   RESULTATSKILT
+===================================== */
+
+function showResult(isCorrect, message) {
+    const overlay = document.getElementById("resultOverlay");
+    const sign = document.getElementById("resultSign");
+
+    sign.className = "result-sign " + (isCorrect ? "good" : "bad");
+
+    sign.innerHTML = (isCorrect ? "RIKTIG!" : "FEIL!") +
+        `<small>${escapeHTML(message)}</small>`;
+
+    overlay.classList.add("show");
+
+    clearTimeout(resultTimeout);
+
+    resultTimeout = setTimeout(() => {
+        overlay.classList.remove("show");
+    }, 1500);
+}
+
+/* =====================================
+   RIKTIG SVAR
+===================================== */
+
+function markCorrect() {
+    if (!currentQuestion || questionResolved) return;
+
+    questionResolved = true;
+    clearInterval(timerInterval);
+
+    const answeringTeam = teams[currentTeam];
+
+    answeringTeam.score += currentQuestion.points;
+
+    categories[currentQuestion.categoryIndex]
+        .questions[currentQuestion.questionIndex].used = true;
+
+    answeredCount++;
+
+    showResult(
+        true,
+        answeringTeam.name + " får " + currentQuestion.points + " poeng!"
+    );
+
+    playCorrectSound();
+    launchConfetti();
+
+    document.getElementById("statusMessage").textContent = "🎉 Riktig svar!";
+    document.getElementById("answerReveal").style.display = "block";
+
+    disableAnswerControls();
+
+    // Neste lag får tur etter riktig svar.
+    currentTeam = (currentTeam + 1) % teams.length;
+
+    renderScoreboard();
+    updateProgress();
+}
+
+/* =====================================
+   FEIL SVAR
+===================================== */
+
+function markWrong() {
+    if (!currentQuestion || questionResolved) return;
+
+    questionResolved = true;
+    clearInterval(timerInterval);
+
+    const answeringTeam = teams[currentTeam];
+
+    showResult(false, answeringTeam.name + " svarte feil!");
+
+    playWrongSound();
+
+    document.getElementById("statusMessage").textContent =
+        "Neste lag får velge et nytt spørsmål.";
+
+    disableAnswerControls();
+
+    // Neste lag får tur.
+    // Spørsmålet forblir tilgjengelig.
+    currentTeam = (currentTeam + 1) % teams.length;
+
+    renderScoreboard();
+
+    setTimeout(() => {
+        if (!currentQuestion) return;
+
+        clearTimeout(resultTimeout);
+
+        document.getElementById("resultOverlay").classList.remove("show");
+        document.getElementById("questionModal").style.display = "none";
+
+        currentQuestion = null;
+
+        renderBoard();
+    }, 1500);
+}
+
+/* =====================================
+   SVARKNAPPER
+===================================== */
+
+function disableAnswerControls() {
+    document.getElementById("correctBtn").disabled = true;
+    document.getElementById("wrongBtn").disabled = true;
+    document.getElementById("buzzer").disabled = true;
+}
+
+function enableAnswerControls() {
+    document.getElementById("correctBtn").disabled = false;
+    document.getElementById("wrongBtn").disabled = false;
+}
+
+/* =====================================
+   FORTSETT
+===================================== */
+
+function finishQuestion() {
+    clearInterval(timerInterval);
+    clearTimeout(resultTimeout);
+
+    document.getElementById("resultOverlay").classList.remove("show");
+    document.getElementById("questionModal").style.display = "none";
+
+    currentQuestion = null;
+
+    renderBoard();
+
+    if (answeredCount === 25) {
+        setTimeout(showFinal, 400);
+    }
+}
+
+/* =====================================
+   VINNERSKJERM
+===================================== */
+
+function showFinal() {
+    const sorted = [...teams].sort((a, b) => b.score - a.score);
+    const winner = sorted[0];
+
+    document.getElementById("winnerName").textContent = winner.name;
+    document.getElementById("winnerScore").textContent =
+        winner.score + " POENG – GRATULERER!";
+
+    const ranking = document.getElementById("finalRanking");
+    ranking.innerHTML = "";
+
+    sorted.forEach((team, index) => {
+        const row = document.createElement("div");
+        row.className = "rank-row";
+
+        const medal = ["🥇", "🥈", "🥉"][index] || "🎄";
+
+        row.innerHTML = `
+            <span>${medal} ${escapeHTML(team.name)}</span>
+            <strong>${team.score} poeng</strong>
+        `;
+
+        ranking.appendChild(row);
+    });
+
+    document.getElementById("finalScreen").style.display = "flex";
+
+    launchConfetti();
+    playCorrectSound();
+}
+
+function closeFinal() {
+    document.getElementById("finalScreen").style.display = "none";
+}
+
+/* =====================================
+   SPILLEREGLER
+===================================== */
+
+function showRules() {
+    alert(
+        "🎄 CHRISTMAS JEOPARDY – REGLER 🎄\n\n" +
+        "1. Laget som lyser grønt har tur.\n\n" +
+        "2. Laget velger kategori og poengverdi.\n\n" +
+        "3. Trykk på BUZZER for å starte 60 sekunder.\n\n" +
+        "4. Programlederen avgjør om svaret er riktig eller feil.\n\n" +
+        "5. Riktig svar gir poengene og låser spørsmålet.\n\n" +
+        "6. Feil svar gir ingen poeng. Neste lag får velge et nytt spørsmål.\n\n" +
+        "7. Et spørsmål som besvares feil, forblir tilgjengelig.\n\n" +
+        "8. Når alle 25 spørsmål er besvart riktig, kåres en vinner!\n\n" +
+        "Lykke til og GOD JUL! 🎅"
+    );
+}
+
+/* =====================================
+   START PÅ NYTT
+===================================== */
+
+function restartGame() {
+    const confirmed = confirm("Er du sikker på at du vil starte spillet på nytt?");
+
+    if (!confirmed) return;
+
+    clearInterval(timerInterval);
+    clearTimeout(resultTimeout);
+
+    currentQuestion = null;
+    questionResolved = false;
+    answeredCount = 0;
+    currentTeam = 0;
+
+    document.getElementById("resultOverlay").classList.remove("show");
+    document.getElementById("questionModal").style.display = "none";
+    document.getElementById("finalScreen").style.display = "none";
+
+    document.getElementById("game").style.display = "none";
+    document.getElementById("setup").style.display = "block";
+
+    categories.forEach(category => {
+        category.questions.forEach(q => q.used = false);
+    });
+
+    createTeamInputs();
+}
+
+/* =====================================
+   TASTATURSNARVEIER
+===================================== */
+
+document.addEventListener("keydown", event => {
+    const tag = event.target && event.target.tagName;
+    const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+
+    if (!typing && event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        toggleFullscreen();
+        return;
+    }
+
+    if (document.getElementById("questionModal").style.display !== "flex") return;
+
+    if (event.code === "Space") {
+        event.preventDefault();
+        startTimer();
+    }
+
+    if (event.key === "1" && !questionResolved) {
+        markCorrect();
+    }
+
+    if (event.key === "2" && !questionResolved) {
+        markWrong();
+    }
+});
+
+</script>
+</body>
+</html>
